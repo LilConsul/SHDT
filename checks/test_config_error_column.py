@@ -1,7 +1,7 @@
 """A regression check: a configuration syntax error is located like a data-file one."""
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from configuration import load_config
 
