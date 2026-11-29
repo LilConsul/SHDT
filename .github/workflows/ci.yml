@@ -29,8 +29,10 @@ jobs:
         python-version: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # uv downloads the requested interpreter itself, so old versions such as
+      # 3.9 work even when the runner image no longer ships them.
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run unit tests
-        run: python -m unittest discover -s checks -p "*.py" -v
+        run: uv run --no-project python -m unittest discover -s checks -p "*.py" -v
