@@ -33,3 +33,19 @@ class CsvHeaderChecks(unittest.TestCase):
             readings = read_csv(path)
             self.assertEqual([reading["value"] for reading in readings], [20.0])
             self.assertNotIn("comment", readings[0])
+
+    def test_missing_header_reports_only_missing_columns(self):
+        cases = (
+            ("time,room,sensor_id,metric,value\n", "column: unit"),
+            ("time,room,sensor_id,metric\n", "columns: value, unit"),
+            ("", "columns: time, room, sensor_id, metric, value, unit"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "readings.csv"
+            for header, expected in cases:
+                with self.subTest(header=header):
+                    path.write_text(header, encoding="utf-8")
+                    with self.assertRaisesRegex(
+                        ValueError, rf"readings\.csv: CSV header is missing required {expected}$"
+                    ):
+                        read_csv(path)
