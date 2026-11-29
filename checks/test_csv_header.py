@@ -1,7 +1,7 @@
 """Check how the CSV reader handles measurement headers."""
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from readers import read_csv
 
