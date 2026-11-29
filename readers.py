@@ -16,8 +16,14 @@ def read_csv(path: Path) -> list[dict]:
     # newline="" lets csv handle line endings; utf-8-sig also accepts a CSV BOM.
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames is None or not set(FIELDS) <= set(reader.fieldnames):
+        fieldnames = reader.fieldnames
+        if fieldnames is None or not set(FIELDS) <= set(fieldnames):
             raise ValueError(f"{path}: CSV header must contain {', '.join(FIELDS)}")
+        duplicate_fields = [name for name in FIELDS if fieldnames.count(name) > 1]
+        if duplicate_fields:
+            raise ValueError(
+                f"{path}: CSV header has duplicate required columns: {', '.join(duplicate_fields)}"
+            )
         for row in reader:
             try:
                 if None in row:  # DictReader uses None for unexpected extra fields.
