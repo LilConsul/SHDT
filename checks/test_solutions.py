@@ -7,12 +7,12 @@ import copy
 import itertools
 import json
 import logging
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import explore_data, extended_summary, summarise_by_series
 from calibration import calibrate_reading

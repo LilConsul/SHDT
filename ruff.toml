@@ -1,0 +1,8 @@
+# Ruff lint settings used locally and by CI (.github/workflows/ci.yml).
+# The project still supports Python 3.9, so keep `Optional` / `Union` hints
+# and avoid rules that require newer syntax.
+target-version = "py39"
+
+[lint]
+# Errors, pyflakes and import order: a small, stable baseline.
+select = ["E4", "E7", "E9", "F", "I"]
