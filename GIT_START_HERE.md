@@ -57,8 +57,10 @@ The practice sheet explicitly separates the starter from the solved edition.
 
 ## Keep this step small
 
-There is still no package manifest, installation command, CI workflow, automatic
-Git hook, browser, or live sensor service. The existing tests run manually.
+There is still no package manifest, installation command, automatic Git hook,
+browser, or live sensor service. A GitHub Actions workflow
+(`.github/workflows/ci.yml`) runs ruff and the unit tests on every push to `main`
+and on every pull request; you can still run the same checks manually.
 We have not selected a licence, repository owner, remote address, or public
 visibility on your behalf. Confirm those choices with your course team before
 publishing. Use private sharing for the classroom until publication is agreed.
