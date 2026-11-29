@@ -6,11 +6,11 @@ These checks do not call unfinished student functions.
 """
 import copy
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import basic_summary, select_series
 from calibration import calibrate_value

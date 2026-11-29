@@ -8,9 +8,9 @@ Once you replace its NotImplementedError, the relevant check starts checking it.
 import copy
 import json
 import logging
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from analysis import explore_data, extended_summary, summarise_by_series
 from calibration import calibrate_reading

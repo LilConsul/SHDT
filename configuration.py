@@ -3,8 +3,8 @@
 Validation is pure. Path resolution creates no files. load_config owns the one
 configuration-file read; numerical functions receive their settings as arguments.
 """
-from copy import deepcopy
 import json
+from copy import deepcopy
 from math import isfinite
 from pathlib import Path
 

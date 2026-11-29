@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: check .
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest supported version and the version used for validation.
+        python-version: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      # uv downloads the requested interpreter itself, so old versions such as
+      # 3.9 work even when the runner image no longer ships them.
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: uv run --no-project python -m unittest discover -s checks -p "*.py" -v
