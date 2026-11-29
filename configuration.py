@@ -105,7 +105,9 @@ def load_config(path: Path) -> dict:
         try:
             config = json.load(stream)
         except json.JSONDecodeError as error:
-            raise ValueError(f"{path}: JSON line {error.lineno}: {error.msg}") from error
+            raise ValueError(
+                f"{path}: JSON line {error.lineno}, column {error.colno}: {error.msg}"
+            ) from error
     validate_config(config)
     result = resolve_paths(config, path.parent)
     targets = [result["output"]["readings_path"], result["output"]["summary_path"],
